@@ -1,0 +1,20 @@
+.custom-btn{
+    width: 100%;
+    padding: 12px 20px;/*Üst alttan 12px sol/sağ 20px boşluk*/
+    margin-top: 15px;/*Butonun üstünden 15px boşluk*/
+    background-color: blue;
+    color: azure;
+    font-size: 16px;
+    font-weight: 600;
+
+    border-radius: 8px;/*Köşeleri yuvarlak yapar*/
+    border: none;/*Köşeleri kaldırır*/
+}
+.custom-btn:hover{
+    opacity: 0.8;/*Buton ustüne geldiğinde %80 soluklaştırır*/
+}
+/*Buttonun devre dışı bırakılma durumu */
+.custom-btn:disabled{
+    background-color: #ccc;/*Griye dönüyor*/
+    cursor: not-allowed;/*Yasaklama imleci yapıyor*/
+}

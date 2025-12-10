@@ -1,0 +1,30 @@
+.input-group{
+    margin-bottom: 15px;/* Alt kısımda boşluk bırakır*/
+    display: flex;
+    flex-direction: column;/*ögeleri üst üste hizalar*/
+
+}
+.input-label{
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;/*Yazı ile imput arasında boşluk bırakır*/
+}
+.input-wrapper{
+    position :absolute;/*Konumlandırma için referans olur*/
+    left :10px;/*Input alanını solundan 10px konumlandırır*/
+    top :50%;/*input alanını tam ortasından hizalar*/
+    transform: translateY(-50%);/*dikey hizalama için kemdi yükseliğinin kendi yüksekliğinin yarısı kadar alır*/
+    width: 20px;
+    height: 20px;
+    object-fit: contain;/*İçindeki görselin siğması için boyutlandırır*/
+    pointer-events: none;/*Mouse ile basıldığında geçişi sağlar*/
+}
+.costum-input{
+    width: 100%;
+    height: 45px;
+    border: 1px solid #ccc;/*Çerçeve için 1px gri alan ekler*/
+    outline: none;/*Basıldığında çerçeve kalkar*/
+}
+.costum-input:focus{
+    background-color: bisque;
+}

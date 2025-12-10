@@ -1,0 +1,70 @@
+.upload-container {
+    padding: 40px;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: 'Inter', sans-serif;
+}
+
+.upload-card {
+    background: white;
+    width: 800px;
+    max-width: 95%;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.upload-header { text-align: center; margin-bottom: 30px; }
+.upload-header h2 { font-size: 24px; color: #1a1a1a; margin-bottom: 10px; }
+.upload-header p { color: #6b7280; }
+
+/* Drop Zone */
+.drop-zone {
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    background-color: #f8fafc;
+    text-align: center;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+.drop-zone:hover { border-color: #2563eb; background-color: #eff6ff; }
+
+.file-input-hidden { display: none; }
+
+.drop-label {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 50px; cursor: pointer;
+}
+.drop-label h3 { margin: 15px 0 5px 0; color: #334155; }
+.drop-label p { color: #94a3b8; font-size: 14px; }
+
+/* Dosya Listesi */
+.file-list-area { margin-top: 30px; }
+.file-list-area h4 { font-size: 16px; margin-bottom: 15px; color: #333; border-bottom: 1px solid #eee; padding-bottom: 10px;}
+
+.file-list {
+    display: flex; flex-direction: column; gap: 10px; max-height: 200px; overflow-y: auto;
+}
+
+.file-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #f1f5f9; padding: 10px 15px; border-radius: 8px;
+}
+.file-info { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #333; }
+.delete-file-icon { cursor: pointer; color: #ef4444; transition: 0.2s; }
+.delete-file-icon:hover { color: #dc2626; transform: scale(1.1); }
+
+/* Alt Buton */
+.action-footer { margin-top: 30px; display: flex; justify-content: flex-end; }
+
+.next-btn {
+    background-color: #2563eb; color: white; border: none;
+    padding: 15px 30px; border-radius: 8px; font-size: 16px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 10px;
+    transition: background 0.2s;
+}
+.next-btn:hover { background-color: #1d4ed8; }
+.next-btn:disabled { background-color: #93c5fd; cursor: not-allowed; }

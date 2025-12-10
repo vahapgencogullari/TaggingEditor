@@ -1,0 +1,125 @@
+
+.sidebar {
+    height: 100vh;
+    background: #1a1d2e; /* Koyu Lacivert */
+    color: #fff;
+    transition: all 0.3s ease; /* Açılıp kapanma animasyonu */
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+    position: fixed; /* Sabit durması için */
+    left: 0;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Açık ve Kapalı Genişlikler */
+.sidebar.open {
+    width: 250px;
+}
+
+.sidebar.close {
+    width: 70px;
+}
+
+/* Header Alanı */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Yazı solda buton sağda */
+    padding: 20px;
+    height: 60px;
+    border-bottom: 1px solid #2d334d;
+}
+
+.sidebar-header h3 {
+    margin: 0;
+    font-size: 18px;
+    white-space: nowrap; /* Yazı kaybolurken alt satıra inmesin */
+    overflow: hidden;
+}
+
+.toggle-btn {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    background-color: #2d334d;
+}
+
+.toggle-btn:hover {
+    background-color: #6c5dd3;
+}
+
+/* Profil Alanı */
+.profile-region {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    gap: 15px;
+    border-bottom: 1px solid #2d334d;
+    overflow: hidden; /* Kapandığında taşan yazıları gizle */
+}
+
+.profile-info {
+    white-space: nowrap;
+}
+
+.user-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Menü Listesi */
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0 0;
+    flex: 1;
+}
+
+.menu-list li {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #a0aaec;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.menu-list li svg {
+    min-width: 24px; /* İkon boyutu sabit kalsın */
+}
+
+.menu-list li span {
+    margin-left: 15px;
+    font-size: 15px;
+}
+
+.menu-list li:hover {
+    background-color: #252a40;
+    color: #fff;
+}
+
+/* Aktif Menü Rengi */
+.menu-list li.active {
+    background-color: #6c5dd3;
+    color: #fff;
+    border-right: 4px solid #fff;
+}
+
+/* Logout Butonu en altta */
+.logout {
+    margin-top: auto;
+    color: #ff6b6b !important;
+    border-top: 1px solid #2d334d;
+}
+
+.logout:hover {
+    background-color: rgba(255, 107, 107, 0.1) !important;
+}

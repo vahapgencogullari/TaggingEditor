@@ -1,0 +1,258 @@
+/* --- 1. ANA İSKELET (GRID SYSTEM) --- */
+.job-layout {
+    display: grid;
+    /* Satırlar: Header (50px) - İçerik (Kalan) */
+    grid-template-rows: 50px 1fr;
+    /* Sütunlar: Sol Toolbar (60px) - Canvas (Esnek) - Sağ Panel (300px) */
+    grid-template-columns: 60px 1fr 300px;
+    
+    /* ÖNEMLİ DÜZELTME: */
+    /* 100vw yerine 100% kullanıyoruz ki Sidebar açılınca dışarı taşmasın */
+    width: 100%;
+    height: 100%; 
+    
+    /* Arka plan ve Yazı Rengi */
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    
+    /* Scrollbar çıkmasını kesinlikle engeller */
+    overflow: hidden; 
+    position: relative;
+}
+
+/* --- 2. GRID ALANLARI --- */
+
+/* Üst Header */
+.header-area {
+    grid-column: 1 / -1; /* En baştan en sona kadar kapla */
+    grid-row: 1;
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #333;
+    z-index: 20; /* Canvas'ın üstünde kalsın */
+}
+
+/* Sol Araç Çubuğu */
+.toolbar-area {
+    grid-column: 1;
+    grid-row: 2;
+    background-color: #181818;
+    border-right: 1px solid #333;
+    z-index: 10;
+}
+
+/* Orta Canvas Alanı */
+.canvas-area {
+    grid-column: 2;
+    grid-row: 2;
+    background-color: #0d0d0d; /* Canvas için çok koyu gri/siyah */
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Resim taşarsa gizle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Sağ Panel */
+.right-panel-area {
+    grid-column: 3;
+    grid-row: 2;
+    background-color: #181818;
+    border-left: 1px solid #333;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* İçerik taşarsa panel genişlemesin */
+}
+
+/* --- 3. BİLEŞEN STİLLERİ --- */
+
+/* Header İçeriği */
+.job-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 15px;
+}
+
+.file-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+}
+
+/* Butonlar (Genel) */
+.icon-btn {
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+.icon-btn:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+.save-btn {
+    background-color: #252526;
+    border: 1px solid #444;
+    color: #e0e0e0;
+    padding: 6px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+.save-btn:hover {
+    background-color: #00D2FF;
+    border-color: #00D2FF;
+    color: #000;
+}
+
+/* Sol Toolbar Butonları */
+.toolbar-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    gap: 15px;
+}
+
+.tool-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: none;
+    background-color: #252526;
+    color: #888;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.tool-btn:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+.tool-btn.active {
+    background-color: #00D2FF; /* Neon Mavi */
+    color: #000;
+    box-shadow: 0 0 12px rgba(0, 210, 255, 0.4); /* Parlama Efekti */
+}
+
+/* Sağ Panel İçeriği */
+.panel-header {
+    padding: 15px;
+    border-bottom: 1px solid #333;
+    background-color: #1f1f1f;
+    font-size: 12px;
+    font-weight: 700;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.panel-content {
+    flex: 1;
+    overflow-y: auto; /* Sadece liste kaydırılabilir olsun */
+    padding: 10px;
+}
+
+/* Liste Öğeleri (Dosya & Etiket) */
+.list-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 4px;
+    transition: background 0.2s;
+    border: 1px solid transparent;
+}
+
+.list-item:hover {
+    background-color: #2a2a2a;
+}
+
+.list-item.active {
+    background-color: #2a2a2d;
+    border-color: #00D2FF; /* Seçili olduğunda mavi çerçeve */
+}
+
+.list-item img {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 4px;
+    background-color: #000;
+}
+
+.item-text {
+    font-size: 13px;
+    color: #ddd;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+/* Arama Kutusu (Search Input) */
+.search-input {
+    width: 100%;
+    padding: 10px;
+    background-color: #252526;
+    border: 1px solid #444;
+    color: #fff;
+    border-radius: 6px;
+    outline: none;
+    margin-bottom: 10px;
+    box-sizing: border-box; /* Padding taşmasın diye */
+    font-size: 13px;
+}
+
+.search-input:focus {
+    border-color: #00D2FF;
+    box-shadow: 0 0 0 2px rgba(0, 210, 255, 0.1);
+}
+
+/* Küçük Detaylar */
+.color-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* Özel Scrollbar (Modern Webkit) */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #666;
+}

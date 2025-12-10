@@ -1,0 +1,138 @@
+.sing-up-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: thistle;
+
+}
+
+.sing-up-card{
+    display:flex;
+    width:900px;
+    max-width:100%;
+    height: 600px;
+    border-radius: 20px;
+    overflow :hidden;
+    box-shadow :0 15px 35px rgba(0,0,0,0.5);
+    background: white;
+
+}
+.sing-up-left{
+    flex:1;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.sing-up-right{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    background: white;
+}
+.sing-title{
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.sing-up-subtitle{
+    font-size: 0.95em;
+    color: #666;
+    margin-bottom: 30px;
+    text-align: center;
+}
+.input-group-sing-up{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 320px;
+    background: #f0f2f5;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+.input-group-sing-up .input-icon{
+    width: 20px;
+    margin-right: 10px;
+    color: #666;
+}
+.input-group-sing-up input{
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.95em;
+    color: #333;
+}
+.sing-up-btn{
+    width: 100%;
+    max-width: 320px;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background-color: #0d47a1;
+    color: white;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+.sing-up-btn:hover{
+    background-color: #1565c0;
+
+}
+sing-up-btn :disabled{
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+.error-text{
+    color: red;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+    text-align: center;
+    width: 100%;
+}
+.login-prompt{
+    margin-top: 15px;
+    font-size: 0.85em;
+    color: #666;
+    text-align: center;
+
+}
+.login-prompt a{
+    color: #0d47a1;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: none;
+    
+}
+.login-prompt a:hover{
+    text-decoration: underline;
+}
+@media (max-width: 768px) {
+    .signup-card {
+        flex-direction: column;
+        height: auto;
+        border-radius: 15px;
+    }
+
+    .signup-left,
+    .signup-right {
+        flex: unset;
+        width: 100%;
+        height: 300px;
+    }
+
+    .signup-right {
+        padding: 20px;
+    }
+}
